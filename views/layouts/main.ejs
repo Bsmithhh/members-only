@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : 'Members Only' %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="min-h-screen bg-gray-50">
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <span>Members Only</span>
+            </a>
+            
+            <ul class="navbar-nav">
+                <li><a href="/" class="navbar-link">Home</a></li>
+                <li><a href="/messages" class="navbar-link">Messages</a></li>
+            </ul>
+            
+            <div class="navbar-profile">
+                <% if (isAuthenticated) { %>
+                    <span class="text-white text-sm font-medium">
+                        Welcome, <%= user.username %>
+                        <% if (user.isAdmin) { %>
+                            <span class="badge badge-accent">Admin</span>
+                        <% } %>
+                    </span>
+                    <a href="/auth/logout" class="navbar-link">Logout</a>
+                <% } else { %>
+                    <a href="/auth/login" class="navbar-link">Login</a>
+                    <a href="/auth/register" class="navbar-link">Register</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container section-sm">
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
+                <%= error %>
+            </div>
+        <% } %>
+        
+        <% if (typeof success !== 'undefined' && success) { %>
+            <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-6">
+                <%= success %>
+            </div>
+        <% } %>
+
+        <%- body %>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center py-6 mt-16">
+        <div class="container">
+            <p>&copy; 2024 Members Only. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
